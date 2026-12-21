@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КАДР — онлайн-кинотеатр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="grain"></div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo" data-page="home">
+                <img src="img/logo.png" alt="КАДР" class="logo__img">
+                <span class="logo__text">КАДР</span>
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav__link active" data-page="home">Главная</a>
+                <a href="#" class="nav__link" data-page="catalog">Каталог</a>
+                <a href="#" class="nav__link" data-page="about">О нас</a>
+                <a href="#" class="nav__link" data-page="contacts">Контакты</a>
+            </nav>
+            <button class="profile-btn" id="profileBtn" title="Личный кабинет">👤</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <div class="hero__marquee">
+                    <span>КИНО · НОЧЬ · ТИШИНА · СВЕТ · КАДР ·</span>
+                    <span>КИНО · НОЧЬ · ТИШИНА · СВЕТ · КАДР ·</span>
+                </div>
+                <div class="container hero__inner">
+                    <div class="hero__number">01</div>
+                    <h1 class="hero__title">Смотри<br><em>по-другому</em></h1>
+                    <p class="hero__subtitle">Онлайн-кинотеатр, где каждый кадр — событие. Тёмный зал, тёплый свет, твоя
+                        история.</p>
+                    <button class="btn btn--ghost" data-page="catalog">
+                        <span>Открыть каталог</span>
+                        <span class="btn__arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">02</span>
+                    <h2 class="section__title">Сейчас в <em>смотрят</em></h2>
+                </div>
+                <div class="grid" id="popularGrid"></div>
+            </div>
+
+            <div class="container section section--features">
+                <div class="section__head">
+                    <span class="section__index">03</span>
+                    <h2 class="section__title">Почему <em>КАДР</em></h2>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature__num">01</span>
+                        <h3>Без рекламы</h3>
+                        <p>Ни одного рекламного блока. Только кино.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">02</span>
+                        <h3>4K и звук</h3>
+                        <p>Картинка и звук, как в большом зале.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">03</span>
+                        <h3>Своя подборка</h3>
+                        <p>Алгоритм учится на твоих вкусах.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">04</span>
+                        <h3>Отмена в один клик</h3>
+                        <p>Без звонков и скрытых условий.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section section--reviews">
+                <div class="section__head">
+                    <span class="section__index">04</span>
+                    <h2 class="section__title">Голоса <em>зала</em></h2>
+                </div>
+                <div class="reviews">
+                    <div class="review">
+                        <p>«Впервые за долгое время сайт кинотеатра не бесит. Всё на месте, ничего лишнего.»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-maria.jpg" alt="Мария">
+                            <div><strong>Мария</strong><span>Москва</span></div>
+                        </div>
+                    </div>
+                    <div class="review">
+                        <p>«Тёмный интерфейс — то, что нужно для вечернего просмотра. Глаза отдыхают.»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-alexey.jpg" alt="Алексей">
+                            <div><strong>Алексей</strong><span>Петербург</span></div>
+                        </div>
+                    </div>
+                    <div class="review">
+                        <p>«Подборка реально попадает в настроение. Смотрю каждый вечер.»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-elena.jpg" alt="Елена">
+                            <div><strong>Елена</strong><span>Казань</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--cta">
+                <div class="cta">
+                    <span class="cta__index">05</span>
+                    <h2>Займи <em>своё место</em></h2>
+                    <p>Первый месяц — 1 ₽. Дальше решишь сам.</p>
+                    <button class="btn btn--solid" data-page="catalog">Начать просмотр</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-catalog">
+            <div class="container catalog">
+                <div class="section__head">
+                    <span class="section__index">02</span>
+                    <h1 class="section__title">Каталог <em>фильмов</em></h1>
+                </div>
+                <div class="catalog__layout">
+                    <aside class="filters">
+                        <h3>Фильтры</h3>
+                        <div class="filter-group">
+                            <label>Жанр</label>
+                            <div class="filter-checks" id="genreFilters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Год</label>
+                            <div class="filter-row">
+                                <input type="number" id="yearFrom" placeholder="От" min="1900" max="2026">
+                                <input type="number" id="yearTo" placeholder="До" min="1900" max="2026">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Рейтинг</label>
+                            <div class="filter-checks">
+                                <label><input type="checkbox" value="4.5"> 4.5 и выше</label>
+                                <label><input type="checkbox" value="4.0"> 4.0 и выше</label>
+                                <label><input type="checkbox" value="3.5"> 3.5 и выше</label>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Страна</label>
+                            <select id="countryFilter">
+                                <option value="">Все</option>
+                                <option value="Россия">Россия</option>
+                                <option value="США">США</option>
+                                <option value="Великобритания">Великобритания</option>
+                                <option value="Франция">Франция</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--solid btn--full" id="applyFiltersBtn">Применить</button>
+                        <button class="btn btn--ghost btn--full" id="resetFiltersBtn"
+                            style="margin-top:10px">Сбросить</button>
+                    </aside>
+                    <div class="catalog__content">
+                        <div class="catalog__toolbar">
+                            <span id="resultsCount"></span>
+                            <select id="sortSelect">
+                                <option value="popular">По популярности</option>
+                                <option value="rating">По рейтингу</option>
+                                <option value="year">По году</option>
+                            </select>
+                        </div>
+                        <div class="grid" id="catalogGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-movie">
+            <div class="container" id="movieDetail"></div>
+        </section>
+
+        <section class="page" id="page-about">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">03</span>
+                    <h1 class="section__title">О <em>нас</em></h1>
+                </div>
+                <p class="about-text">КАДР — это не просто онлайн-кинотеатр. Это попытка вернуть ощущение зала: тёмного,
+                    тёплого, живого. Мы собрали фильмы, которые хочется смотреть без спешки, и сделали интерфейс,
+                    который не мешает.</p>
+                <p class="about-text">Никаких баннеров, всплывающих окон и навязчивых рекомендаций. Только кино и ты.
+                </p>
+            </div>
+        </section>
+
+        <section class="page" id="page-contacts">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">04</span>
+                    <h1 class="section__title">Связаться <em>с нами</em></h1>
+                </div>
+                <div class="contacts">
+                    <div class="contacts__item"><span>Адрес</span><strong>Астрахань, ул. Куйбышева, 42</strong></div>
+                    <div class="contacts__item"><span>Телефон</span><strong>+7 (851) 123-45-67</strong></div>
+                    <div class="contacts__item"><span>Почта</span><strong>info@kadr.ru</strong></div>
+                    <div class="contacts__item"><span>Время</span><strong>Ежедневно, 9:00–21:00</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-profile">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">05</span>
+                    <h1 class="section__title">Личный <em>кабинет</em></h1>
+                </div>
+                <div class="profile">
+                    <div class="profile__tabs">
+                        <button class="tab active" data-tab="subscription">Подписка</button>
+                        <button class="tab" data-tab="history">История</button>
+                        <button class="tab" data-tab="favorites">Избранное</button>
+                        <button class="tab" data-tab="settings">Настройки</button>
+                    </div>
+                    <div class="profile__content" id="profileContent"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div>
+                <div class="logo logo--footer">
+                    <img src="img/logo.png" alt="КАДР" class="logo__img">
+                    <span class="logo__text">КАДР</span>
+                </div>
+                <p>Ваш надёжный партнёр в мире кино.</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <a href="#" data-page="home">Главная</a>
+                <a href="#" data-page="catalog">Каталог</a>
+                <a href="#" data-page="about">О нас</a>
+                <a href="#" data-page="contacts">Контакты</a>
+            </div>
+            <div>
+                <h4>Жанры</h4>
+                <a href="#" data-page="catalog">Боевики</a>
+                <a href="#" data-page="catalog">Драмы</a>
+                <a href="#" data-page="catalog">Комедии</a>
+                <a href="#" data-page="catalog">Фантастика</a>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p>Астрахань, ул. Куйбышева, 42</p>
+                <p>+7 (851) 123-45-67</p>
+                <p>info@kadr.ru</p>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© 2026 КАДР. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="subscriptionModal">
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose">×</button>
+            <h2>Оформление подписки</h2>
+            <div id="subscriptionStep"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal__content">
+            <button class="modal__close" id="authClose">×</button>
+            <h2 id="authTitle">Вход</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="authPassword" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn--solid btn--full">Войти</button>
+            </form>
+            <p class="auth-switch">Нет аккаунта? <a href="#" id="switchAuth">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
